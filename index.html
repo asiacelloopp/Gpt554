@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>نظام حضور الموظفين</title>
+<link rel="stylesheet" href="style.css">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+</head>
+<body>
+
+<!-- صفحة تسجيل الدخول -->
+<div class="login-container" id="loginPage">
+  <div class="login-box">
+    <h2>تسجيل الدخول</h2>
+    <input type="text" placeholder="اسم المستخدم" id="username">
+    <input type="password" placeholder="كلمة المرور" id="password">
+    <select id="role">
+      <option value="employee">موظف</option>
+      <option value="admin">مدير</option>
+    </select>
+    <button class="btn-primary" onclick="login()">تسجيل الدخول</button>
+  </div>
+</div>
+
+<!-- لوحة الموظف -->
+<div class="dashboard" id="employeeDashboard" style="display:none;">
+  <div class="sidebar">
+    <h3>موظف</h3>
+    <a href="#" onclick="showSection('dashboard')">لوحة التحكم</a>
+    <a href="#" onclick="clockIn()">تسجيل حضور</a>
+    <a href="#" onclick="clockOut()">تسجيل خروج</a>
+    <a href="#" onclick="showSection('records')">سجل الحضور</a>
+  </div>
+  <div class="main">
+    <div id="dashboard">
+      <div class="cards">
+        <div class="card">
+          <h3>أيام الحضور</h3>
+          <p id="presentDays">0</p>
+        </div>
+        <div class="card">
+          <h3>أيام الغياب</h3>
+          <p id="absentDays">0</p>
+        </div>
+        <div class="card">
+          <h3>التقييم الكلي</h3>
+          <p id="rating">N/A</p>
+        </div>
+      </div>
+      <div class="camera">
+        <video id="video" autoplay></video>
+        <button class="btn-primary" onclick="takePhoto()">التقاط صورة</button>
+        <canvas id="canvas" style="display:none;"></canvas>
+      </div>
+    </div>
+    <div id="records" style="display:none;">
+      <h2>سجل الحضور</h2>
+      <ul id="attendanceLog"></ul>
+    </div>
+  </div>
+</div>
+
+<!-- لوحة المدير -->
+<div class="dashboard" id="adminDashboard" style="display:none;">
+  <div class="sidebar">
+    <h3>مدير</h3>
+    <a href="#" onclick="showSectionAdmin('employeeList')">قائمة الموظفين</a>
+    <a href="#" onclick="showSectionAdmin('addEmployee')">إضافة موظف</a>
+    <a href="#" onclick="showSectionAdmin('reports')">التقارير</a>
+  </div>
+  <div class="main">
+    <div id="employeeList">
+      <h2>قائمة الموظفين</h2>
+      <table>
+        <thead>
+          <tr>
+            <th>اسم الموظف</th>
+            <th>اسم المستخدم</th>
+            <th>الحضور</th>
+            <th>الغياب</th>
+            <th>التقييم</th>
+            <th>عرض</th>
+          </tr>
+        </thead>
+        <tbody id="employeeTable"></tbody>
+      </table>
+    </div>
+
+    <div id="addEmployee" style="display:none;">
+      <h2>إضافة موظف جديد</h2>
+      <input type="text" id="newEmployeeName" placeholder="اسم الموظف">
+      <input type="text" id="newEmployeeUsername" placeholder="اسم المستخدم">
+      <input type="password" id="newEmployeePassword" placeholder="كلمة المرور">
+      <label>صورة الموظف:</label>
+      <input type="file" id="newEmployeeImage" accept="image/*">
+      <button class="btn-primary" onclick="addEmployee()">إضافة</button>
+    </div>
+
+    <div id="reports" style="display:none;">
+      <h2>التقارير</h2>
+      <button class="btn-primary" onclick="generateReport()">عرض التقرير</button>
+      <div id="reportContent">لا توجد بيانات بعد.</div>
+    </div>
+  </div>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
